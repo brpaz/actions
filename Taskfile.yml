@@ -1,0 +1,23 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List tasks
+    cmds:
+      - task --list
+
+  lint:
+    desc: Lint the actions and the GitHub Actions workflows
+    cmds:
+      - actionlint
+      - zizmor .
+
+  secrets:
+    desc: Scan the working tree for secrets
+    cmds:
+      - gitleaks dir . --redact
+
+  ci:
+    desc: The checks that run without GitHub
+    cmds:
+      - task: lint

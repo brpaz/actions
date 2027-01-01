@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>brpaz/renovate-config",
+    "customManagers:githubActionsVersions"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "nfpm with the checksum of its release asset",
+      "managerFilePatterns": [
+        "/^setup-nfpm\\/action\\.yml$/"
+      ],
+      "matchStrings": [
+        "# renovate-asset: depName=(?<depName>\\S+)\\s+NFPM_VERSION: (?<currentValue>\\S+)\\s+NFPM_SHA256: (?<currentDigest>[0-9a-f]{64})"
+      ],
+      "datasourceTemplate": "github-release-attachments"
+    }
+  ]
+}

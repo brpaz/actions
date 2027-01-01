@@ -1,0 +1,21 @@
+# Env files
+.env
+.env.*
+!.env.example
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# Security reports
+*.sarif
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
