@@ -1,8 +1,0 @@
-# Labels by changed path, each declared in labels.yml
-'area/ci':
-  - changed-files:
-      - any-glob-to-any-file: ['.github/**', 'scripts/**']
-
-'area/docs':
-  - changed-files:
-      - any-glob-to-any-file: ['docs/**', '*.md']
