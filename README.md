@@ -27,8 +27,8 @@ jobs:
 
 ## Releasing
 
-One version covers every action and workflow. From a clean `main` that is pushed:
+One version covers every action and workflow. Run the [Release workflow](https://github.com/brpaz/actions/actions/workflows/release.yml), or run the script from a clean `main` that is pushed:
 
 ```bash
-./scripts/release.sh v1.2.3
+./scripts/release.sh patch # or minor, major
 ```
