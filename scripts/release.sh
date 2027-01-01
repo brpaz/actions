@@ -17,13 +17,20 @@ if [[ -n $(git status --porcelain) || $head != $(git rev-parse origin/main) ]]; 
 fi
 
 latest=$(git tag --list 'v*.*.*' --sort=-version:refname | head -n 1)
-latest=${latest:-v0.0.0}
-IFS=. read -r major minor patch <<<"${latest#v}"
+previous=${latest:-v0.0.0}
+IFS=. read -r major minor patch <<<"${previous#v}"
 case $bump in
 major) version="v$((major + 1)).0.0" ;;
 minor) version="v$major.$((minor + 1)).0" ;;
 patch) version="v$major.$minor.$((patch + 1))" ;;
 esac
 
-gh release create "$version" --target "$head" --title "$version" --generate-notes
+# GitHub's generated notes only list pull requests, so commits pushed to main would be missing
+notes=$(git log --no-merges --format='- %s (%h)' ${latest:+"$latest.."}HEAD)
+if [[ -z $notes ]]; then
+	echo "There is nothing to release since $latest" >&2
+	exit 1
+fi
+
+gh release create "$version" --target "$head" --title "$version" --notes "$notes"
 echo "Pin as: @$head # $version"
